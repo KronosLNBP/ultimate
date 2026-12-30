@@ -34,7 +34,7 @@
       var k = el.getAttribute('data-t');
       el.textContent = k === 'fechas' ? rango(T.fechas) : (T[k] || el.textContent);
     });
-    document.title = T.nombre + ' ' + (T.edicion || '') + ' · Rol de juegos | The Ultimate Basketball Camp';
+    document.title = T.nombre + ' ' + (T.edicion || '') + ' · Rol de juegos | The Ultimate Basketball Academy';
   }
 
   function filtros() {
