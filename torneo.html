@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Cup 2027 · Rol de juegos | The Ultimate Basketball Camp</title>
+  <meta name="description" content="Winter Cup 2027 (5x5), del 29 al 31 de enero: rol de juegos, resultados, posiciones y equipos.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="Winter Cup 2027 · Rol de juegos">
+  <meta property="og:description" content="Torneo 5x5 del 29 al 31 de enero. Consulta el rol, los resultados y las posiciones.">
+  <meta property="og:image" content="img/campamento-grupo.jpg">
+  <link rel="icon" href="img/logo-ultimate-academy-180.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/logo-ultimate-academy-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261230a">
+  <link rel="stylesheet" href="css/torneo.css?v=20261230b">
+  <script src="js/torneo.js?v=20261230b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="The Ultimate Basketball Camp, inicio">
+        <img class="brand-logo" src="img/logo-ultimate-academy.webp" alt="" width="305" height="400">
+        <span><strong>Ultimate</strong> Basketball Camp</span>
+      </a>
+      <nav class="nav nav-torneo" aria-label="Torneo">
+        <a href="#rol">Rol de juegos</a>
+        <a href="#posiciones">Posiciones</a>
+        <a href="#equipos">Equipos</a>
+        <a href="./">Volver al inicio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="t-hero">
+      <div class="wrap">
+        <p class="kicker">Torneo <span data-t="modalidad">5x5</span></p>
+        <h1 class="display t-titulo"><span data-t="nombre">Winter Cup</span> <em data-t="edicion">2027</em></h1>
+        <ul class="t-datos">
+          <li><span>Fechas</span><b data-t="fechas">29 al 31 de enero</b></li>
+          <li><span>Modalidad</span><b data-t="modalidad">5x5</b></li>
+          <li><span>Sede</span><b data-t="sede">Por confirmar</b></li>
+          <li><span>Organiza</span><b data-t="organiza">The Ultimate Basketball Camp</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="t-barra">
+      <div class="wrap t-barra-in">
+        <label class="t-filtro">Categoría
+          <select id="f-cat"><option value="">Todas</option></select>
+        </label>
+        <div class="t-dias" id="f-dia" role="group" aria-label="Día"></div>
+      </div>
+    </div>
+
+    <section class="section t-sec" id="rol" aria-labelledby="rol-t">
+      <div class="wrap">
+        <h2 class="display h2" id="rol-t">Rol de <span>juegos</span></h2>
+        <div id="rol-lista" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-dark t-sec" id="posiciones" aria-labelledby="pos-t">
+      <div class="wrap">
+        <h2 class="display h2" id="pos-t">Tabla de <span>posiciones</span></h2>
+        <p class="t-nota">Ganado 2 puntos, perdido 1. Desempate por diferencia de puntos y luego por puntos a favor.</p>
+        <div id="pos-lista"></div>
+      </div>
+    </section>
+
+    <section class="section t-sec" id="equipos" aria-labelledby="eq-t">
+      <div class="wrap">
+        <h2 class="display h2" id="eq-t">Equipos <span>inscritos</span></h2>
+        <div id="eq-lista"></div>
+        <div class="t-inscribe">
+          <p><b>¿Quieres inscribir a tu equipo?</b> Escríbenos por WhatsApp con el nombre del equipo y la categoría.</p>
+          <a class="btn btn-gold btn-sm" href="#" data-wa="Hola, quiero inscribir a mi equipo en la Winter Cup 2027 (5x5).">Inscribir equipo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel del organizador: se abre con ?organizar en la dirección -->
+    <section class="section section-gold t-admin" id="organizar" hidden aria-labelledby="org-t">
+      <div class="wrap">
+        <p class="kicker kicker-dark">Solo organizadores</p>
+        <h2 class="display h2" id="org-t">Armar el rol</h2>
+        <p class="t-ayuda">Escribe las categorías y sus equipos, elige grupos, canchas y horario, y presiona <b>Generar rol</b>. Los cambios se guardan en este navegador. Para publicarlos para todos, descarga el archivo del rol y mándalo para subirlo al sitio.</p>
+
+        <form id="org-form" class="t-form">
+          <fieldset>
+            <legend>Datos del torneo</legend>
+            <div class="t-grid3">
+              <label>Sede<input name="sede" placeholder="Nombre del gimnasio"></label>
+              <label>Canchas<input name="canchas" type="number" min="1" max="8" value="2"></label>
+              <label>Minutos por juego<input name="duracion" type="number" min="20" max="120" step="5" value="60"></label>
+              <label>Primer juego<input name="inicio" type="time" value="09:00"></label>
+              <label>Último juego empieza<input name="fin" type="time" value="20:00"></label>
+              <label>Días<input name="fechas" placeholder="2027-01-29, 2027-01-30, 2027-01-31"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Categorías y equipos</legend>
+            <div id="org-cats"></div>
+            <button type="button" class="btn btn-dark btn-sm" id="org-add-cat">+ Agregar categoría</button>
+          </fieldset>
+
+          <div class="t-acciones">
+            <button type="submit" class="btn btn-dark">Generar rol</button>
+            <button type="button" class="btn btn-line-dark" id="org-descargar">Descargar archivo del rol</button>
+            <button type="button" class="btn btn-line-dark" id="org-copiar">Copiar rol para WhatsApp</button>
+            <label class="btn btn-line-dark t-subir">Abrir archivo<input type="file" id="org-abrir" accept="application/json,.json" hidden></label>
+            <button type="button" class="btn btn-line-dark" id="org-borrar">Volver al rol publicado</button>
+          </div>
+          <p class="t-estado" id="org-estado" role="status"></p>
+        </form>
+        <p class="t-ayuda">Para capturar marcadores, escribe los puntos en cada juego del rol (arriba). Las posiciones se calculan solas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Winter Cup 2027 · The Ultimate Basketball Camp · WhatsApp <a href="#" data-wa>55 9197 9701</a></p>
+    </div>
+  </footer>
+</body>
+</html>

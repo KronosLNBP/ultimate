@@ -157,3 +157,7 @@ a { color: inherit; }
 .field input, .field select, .field textarea { width: 100%; }
 .header-cta { white-space: nowrap; }
 @media (max-width: 1240px) { .header-cta { display: none; } }
+
+/* Logo oficial (The Ultimate Basketball Academy) en recuadro blanco */
+.brand img.brand-logo { width: auto; height: 48px; padding: 3px 4px; background: #fff; border-radius: 6px; }
+.site-footer .brand img.brand-logo { height: 64px; }

@@ -1,0 +1,11 @@
+{
+  "nombre": "Winter Cup",
+  "edicion": "2027",
+  "modalidad": "5x5",
+  "fechas": ["2027-01-29", "2027-01-30", "2027-01-31"],
+  "sede": "Por confirmar",
+  "organiza": "The Ultimate Basketball Camp",
+  "puntos": { "gana": 2, "pierde": 1 },
+  "categorias": [],
+  "juegos": []
+}

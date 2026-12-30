@@ -1,0 +1,101 @@
+/* Página de torneo: rol de juegos, posiciones y equipos */
+.nav-torneo { display: flex !important; position: static !important; flex-direction: row !important; background: none !important; padding: 0 !important; overflow-x: auto; scrollbar-width: none; gap: 18px; }
+.nav-torneo::-webkit-scrollbar { display: none; }
+.nav-torneo a { white-space: nowrap; }
+
+.t-hero { position: relative; overflow: hidden; background: #000 url("../img/campamento-grupo.jpg") center 35% / cover; color: #fff; padding: clamp(70px, 10vw, 120px) 0 clamp(50px, 7vw, 80px); isolation: isolate; }
+.t-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.78) 55%, rgba(0,0,0,.45) 100%); }
+.t-titulo { font-size: clamp(56px, 10vw, 130px); }
+.t-titulo em { font-style: italic; color: var(--gold); }
+.t-datos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); gap: 14px 44px; margin: 34px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(255,255,255,.25); }
+.t-datos span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #bdbdbd; }
+.t-datos b { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 28px; line-height: 1.1; text-transform: uppercase; color: var(--gold); }
+
+.t-barra { position: sticky; top: 71px; z-index: 40; background: var(--gold); color: #000; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.t-barra-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 0; }
+.t-filtro { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+.t-filtro select { min-height: 42px; padding: 0 12px; border: 2px solid #000; border-radius: 6px; background: #fff; font: 600 15px var(--sans); }
+.t-dias { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-dias button { min-height: 42px; padding: 0 16px; border: 2px solid #000; border-radius: 999px; background: transparent; font: 700 14px var(--sans); white-space: nowrap; cursor: pointer; }
+.t-dias button[aria-pressed="true"] { background: #000; color: var(--gold); }
+
+.t-sec { scroll-margin-top: 140px; }
+.t-nota { margin: -6px 0 26px; font-size: 15px; }
+.t-vacio { padding: 36px; border: 2px dashed #c9c3b6; border-radius: 10px; background: #fff; }
+.t-vacio b { display: block; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 28px; text-transform: uppercase; }
+.t-vacio p { margin: 8px 0 0; color: var(--muted); }
+.t-vacio-osc { background: #151515; border-color: #333; }
+.t-vacio-osc p { color: #cfcfcf; }
+
+.t-dia + .t-dia { margin-top: 40px; }
+.t-dia h3 { margin: 0 0 14px; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 30px; text-transform: uppercase; }
+.t-juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.t-juego { display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "hora cat" "hora l" "hora v"; column-gap: 16px; padding: 16px 18px; background: #fff; border-left: 5px solid var(--orange); border-radius: 4px; box-shadow: 0 2px 0 #e3dfd6; }
+.t-juego.jugado { border-left-color: #000; }
+.t-hora { grid-area: hora; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--line); }
+.t-hora b { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 30px; line-height: 1; }
+.t-hora span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.t-cat { grid-area: cat; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-bottom: 6px; }
+.t-cat span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); }
+.t-cat small { font-size: 12px; color: var(--muted); }
+.t-eq { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 0; font-weight: 600; }
+.t-eq:nth-of-type(3) { grid-area: l; } .t-eq:nth-of-type(4) { grid-area: v; }
+.t-eq span { min-width: 0; overflow-wrap: anywhere; }
+.t-eq.gana span, .t-eq.gana .t-pts { font-weight: 800; }
+.t-juego.jugado .t-eq:not(.gana) { color: var(--muted); }
+.t-pts { flex: none; min-width: 34px; text-align: right; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 24px; }
+input.t-pts { width: 68px; min-height: 40px; padding: 0 8px; border: 2px solid #000; border-radius: 6px; font-size: 20px; background: #fffbe9; }
+
+.t-poscat + .t-poscat { margin-top: 44px; }
+.t-poscat h3 { margin: 0 0 14px; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 30px; text-transform: uppercase; color: var(--gold); }
+.t-tablas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+.t-tabla-box { overflow-x: auto; }
+.t-tabla { width: 100%; border-collapse: collapse; background: #151515; border-radius: 6px; overflow: hidden; font-size: 15px; }
+.t-tabla caption { text-align: left; padding: 0 0 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; color: #bdbdbd; }
+.t-tabla th, .t-tabla td { padding: 11px 10px; text-align: center; border-bottom: 1px solid #2a2a2a; }
+.t-tabla thead th { background: var(--gold); color: #000; font-size: 12px; letter-spacing: .06em; }
+.t-tabla tbody th { text-align: left; font-weight: 600; color: #fff; }
+.t-tabla td { color: #cfcfcf; }
+.t-tabla td b { color: var(--gold); font-size: 17px; }
+.t-tabla tbody tr:first-child th, .t-tabla tbody tr:first-child td { color: #fff; }
+
+.t-eqgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.t-eqcat { padding: 22px 24px; background: #fff; border-top: 5px solid var(--gold); border-radius: 4px; }
+.t-eqcat h3 { margin: 0 0 10px; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 26px; text-transform: uppercase; }
+.t-eqcat ul { list-style: none; margin: 0; padding: 0; }
+.t-eqcat li { padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.t-grupo { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.t-inscribe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; padding: 22px 24px; background: #000; color: #fff; border-radius: 6px; }
+.t-inscribe p { margin: 0; }
+
+.t-admin .t-ayuda { max-width: 760px; }
+.t-form fieldset { margin: 0 0 22px; padding: 22px; border: 2px solid #000; border-radius: 8px; background: rgba(255,255,255,.55); }
+.t-form legend { padding: 0 8px; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 24px; text-transform: uppercase; }
+.t-form label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.t-form input, .t-form textarea { min-height: 46px; padding: 10px 12px; border: 2px solid #000; border-radius: 6px; font: 500 16px var(--sans); background: #fff; }
+.t-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.t-catform { padding: 16px 0 18px; border-bottom: 1px dashed #000; margin-bottom: 16px; display: grid; gap: 12px; }
+.t-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.t-subir { cursor: pointer; }
+.t-estado { min-height: 1.6em; margin: 14px 0 0; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .t-juegos { grid-template-columns: minmax(0, 1fr); }
+  .t-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-grid3 { grid-template-columns: minmax(0, 1fr); }
+  .t-barra { top: 71px; }
+}
+@media (max-width: 560px) {
+  .t-juego { grid-template-columns: 72px minmax(0, 1fr); padding: 14px; column-gap: 12px; }
+  .t-hora b { font-size: 24px; }
+  .t-datos b { font-size: 22px; }
+  .brand span { display: none; }
+}
+
+@media (max-width: 700px) {
+  .t-barra-in { flex-wrap: nowrap; gap: 10px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; }
+  .t-barra-in::-webkit-scrollbar { display: none; }
+  .t-dias { flex-wrap: nowrap; }
+  .t-filtro span, .t-filtro { flex: none; }
+  .t-dias button, .t-filtro select { min-height: 38px; font-size: 13px; }
+}
