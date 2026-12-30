@@ -1,11 +1,40 @@
 {
   "nombre": "Winter Cup",
+  "subtitulo": "2da. Copa Capitalina",
   "edicion": "2027",
   "modalidad": "5x5",
-  "fechas": ["2027-01-29", "2027-01-30", "2027-01-31"],
-  "sede": "Por confirmar",
-  "organiza": "The Ultimate Basketball Camp",
-  "puntos": { "gana": 2, "pierde": 1 },
+  "fechas": [
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31"
+  ],
+  "sede": "Cedros · Prepa U.P. · MAS",
+  "organiza": "Ultimate Premier CDMX",
+  "canchas": [
+    "Domo Cedros 1",
+    "Domo Cedros 2",
+    "Prepa U.P. 1",
+    "Prepa U.P. 2",
+    "MAS 1",
+    "MAS 2"
+  ],
+  "puntos": {
+    "gana": 2,
+    "pierde": 1
+  },
+  "categoriasBase": [
+    "Universitaria Varonil",
+    "Universitaria Femenil",
+    "Juvenil C Varonil",
+    "Juvenil C Femenil",
+    "Juvenil B Varonil",
+    "Juvenil B Femenil",
+    "Juvenil A Varonil",
+    "Juvenil A Femenil",
+    "Infantil Varonil",
+    "Infantil Femenil",
+    "2017 y menores Mixto"
+  ],
   "categorias": [],
   "juegos": []
 }

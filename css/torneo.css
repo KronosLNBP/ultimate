@@ -99,3 +99,31 @@ input.t-pts { width: 68px; min-height: 40px; padding: 0 8px; border: 2px solid #
   .t-filtro span, .t-filtro { flex: none; }
   .t-dias button, .t-filtro select { min-height: 38px; font-size: 13px; }
 }
+
+/* Convocatoria */
+.t-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.t-lead { max-width: 760px; margin: -4px 0 30px; font-size: 18px; }
+.t-tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.t-tarjeta { padding: 24px 24px 20px; background: #fff; border-top: 5px solid var(--gold); border-radius: 4px; box-shadow: 0 2px 0 #e3dfd6; }
+.t-tarjeta-ancha { grid-column: span 2; }
+.t-tarjeta h3 { margin: 0 0 12px; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 26px; line-height: 1.05; text-transform: uppercase; }
+.t-tarjeta ul { margin: 0; padding-left: 18px; }
+.t-tarjeta li { margin: 0 0 7px; font-size: 15px; line-height: 1.45; }
+.t-tarjeta p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+.t-tarjeta a { color: #000; font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+.t-cats { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.t-cats li { margin: 0; padding: 12px 14px; background: var(--paper); border-radius: 4px; }
+.t-cats b { display: block; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 22px; text-transform: uppercase; }
+.t-precio { background: #000; color: #fff; }
+.t-precio p { color: #d7d7d7; }
+.t-monto b { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 56px; line-height: 1; color: var(--gold); }
+.t-pronto { padding: 10px 12px; border: 2px solid var(--gold); border-radius: 4px; color: #fff !important; }
+.t-chico { margin-top: 12px !important; font-size: 13px !important; color: var(--muted); }
+.t-col3 { grid-column: 1 / -1; }
+@media (max-width: 980px) { .t-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .t-tarjetas { grid-template-columns: minmax(0, 1fr); }
+  .t-tarjeta-ancha { grid-column: auto; }
+  .t-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-cta .btn { width: 100%; justify-content: center; }
+}

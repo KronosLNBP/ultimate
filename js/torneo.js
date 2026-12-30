@@ -25,6 +25,7 @@
   }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) { /* sin almacenamiento */ } }
   function leerBorrador() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function canchaNombre(c) { var n = (T.canchas || [])[(+c) - 1]; return n || ('Cancha ' + c); }
   function catNombre(id) { var c = (T.categorias || []).find(function (x) { return x.id === id; }); return c ? c.nombre : id; }
 
   // ---------- Pintar ----------
@@ -74,7 +75,7 @@
         : '<b class="t-pts">' + (jugado ? esc(v) : '–') + '</b>';
     };
     return '<li class="t-juego' + (jugado ? ' jugado' : '') + '">' +
-      '<div class="t-hora"><b>' + esc(j.hora) + '</b><span>Cancha ' + esc(j.cancha) + '</span></div>' +
+      '<div class="t-hora"><b>' + esc(j.hora) + '</b><span>' + esc(canchaNombre(j.cancha)) + '</span></div>' +
       '<div class="t-cat"><span>' + esc(catNombre(j.cat)) + '</span><small>' + esc(j.fase || '') + '</small></div>' +
       '<div class="t-eq' + (gL ? ' gana' : '') + '"><span>' + esc(j.local) + '</span>' + marc('pl', j.pl) + '</div>' +
       '<div class="t-eq' + (gV ? ' gana' : '') + '"><span>' + esc(j.visita) + '</span>' + marc('pv', j.pv) + '</div>' +
@@ -194,7 +195,8 @@
       return { id: nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('cat-' + (i + 1)), nombre: nombre, grupos: grupos };
     }).filter(function (c) { return c.grupos.some(function (g) { return g.equipos.length; }); });
     var fechas = f.fechas.value.split(/[,\s]+/).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); });
-    return { sede: f.sede.value.trim(), canchas: Math.max(1, +f.canchas.value || 1), duracion: +f.duracion.value || 60, inicio: f.inicio.value || '09:00', fin: f.fin.value || '20:00', fechas: fechas.length ? fechas : T.fechas, categorias: cats };
+    var nombres = f.nombresCanchas.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    return { sede: f.sede.value.trim(), nombres: nombres, canchas: nombres.length || Math.max(1, +f.canchas.value || 1), duracion: +f.duracion.value || 60, inicio: f.inicio.value || '09:00', fin: f.fin.value || '20:00', fechas: fechas.length ? fechas : T.fechas, categorias: cats };
   }
 
   function estado(msg) { var el = $('#org-estado'); el.textContent = msg; }
@@ -205,7 +207,7 @@
     (T.juegos || []).slice().sort(function (a, b) { return (a.fecha + a.hora + a.cancha).localeCompare(b.fecha + b.hora + b.cancha); }).forEach(function (j) { (porDia[j.fecha] = porDia[j.fecha] || []).push(j); });
     Object.keys(porDia).forEach(function (d) {
       lineas.push('*' + fecha(d).replace(/^./, function (c) { return c.toUpperCase(); }) + '*');
-      porDia[d].forEach(function (j) { lineas.push(j.hora + ' · C' + j.cancha + ' · ' + catNombre(j.cat) + ': ' + j.local + (j.pl !== '' ? ' ' + j.pl + '-' + j.pv + ' ' : ' vs ') + j.visita); });
+      porDia[d].forEach(function (j) { lineas.push(j.hora + ' · ' + canchaNombre(j.cancha) + ' · ' + catNombre(j.cat) + ': ' + j.local + (j.pl !== '' ? ' ' + j.pl + '-' + j.pv + ' ' : ' vs ') + j.visita); });
       lineas.push('');
     });
     lineas.push(location.origin + location.pathname + (SLUG !== 'winter-cup' ? '?t=' + SLUG : ''));
@@ -217,9 +219,10 @@
     var f = $('#org-form');
     f.sede.value = T.sede && T.sede !== 'Por confirmar' ? T.sede : '';
     f.fechas.value = (T.fechas || []).join(', ');
+    f.nombresCanchas.value = (T.canchas || []).join(', ');
     if (T.config) { f.canchas.value = T.config.canchas; f.duracion.value = T.config.duracion; f.inicio.value = T.config.inicio; f.fin.value = T.config.fin; }
     var box = $('#org-cats');
-    (T.categorias && T.categorias.length ? T.categorias : [null]).forEach(function (c) { box.appendChild(catBloque(c)); });
+    (T.categorias && T.categorias.length ? T.categorias : (T.categoriasBase || []).length ? T.categoriasBase.map(function (n) { return { nombre: n, grupos: [{ equipos: [] }] }; }) : [null]).forEach(function (c) { box.appendChild(catBloque(c)); });
     $('#org-add-cat').addEventListener('click', function () { box.appendChild(catBloque(null)).querySelector('input').focus(); });
 
     f.addEventListener('submit', function (e) {
@@ -228,7 +231,7 @@
       if (!cfg.categorias.length) { estado('Escribe al menos una categoría con dos equipos o más.'); return; }
       if ((T.juegos || []).some(function (j) { return j.pl !== ''; }) && !confirm('Ya hay marcadores capturados. Generar el rol de nuevo los borra. ¿Continuar?')) return;
       var r = generar(cfg);
-      T.sede = cfg.sede || 'Por confirmar'; T.fechas = cfg.fechas; T.categorias = cfg.categorias; T.juegos = r.juegos;
+      T.sede = cfg.sede || 'Por confirmar'; T.canchas = cfg.nombres; T.fechas = cfg.fechas; T.categorias = cfg.categorias; T.juegos = r.juegos;
       T.config = { canchas: cfg.canchas, duracion: cfg.duracion, inicio: cfg.inicio, fin: cfg.fin };
       guardar(); todo();
       estado(r.juegos.length + ' juegos en el rol.' + (r.sinLugar ? ' Faltaron ' + r.sinLugar + ' juegos sin horario: agrega canchas, días o amplía el horario.' : ' Revísalo arriba y descarga el archivo para publicarlo.'));
